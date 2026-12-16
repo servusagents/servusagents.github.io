@@ -151,3 +151,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; }
   .downloads { grid-template-columns: 1fr; }
   .cta .btn { width: 100%; }
 }
+
+/* "Servus" is a greeting: the hand next to the title waves a few times on load, and again on hover */
+.wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 0.4s 2; }
+h1:hover .wave { animation: wave-again 1.2s ease-in-out 1; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes wave-again { 0%, 100% { transform: rotate(0); } 20%, 60% { transform: rotate(16deg); } 40%, 80% { transform: rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .wave, h1:hover .wave { animation: none; } }
