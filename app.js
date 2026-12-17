@@ -1,4 +1,4 @@
-/* Download links for servusagents.com. No dependencies, no tracking: one request to the GitHub API for the latest release. */
+/* Download links for servusagents.com. No dependencies: one request to the GitHub API for the latest release. */
 (function () {
   'use strict';
 
