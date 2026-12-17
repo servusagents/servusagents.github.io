@@ -4,7 +4,7 @@
 
   // ---- the constants to change at launch ----
   var REPO = 'servusagents/servusagents.github.io';   // public repo whose GitHub Releases hold the binaries
-  var MAC_READY = false;                              // false: macOS is shown as "coming soon" (the build is not signed/notarized yet)
+  var MAC_READY = true;                               // false: macOS is shown as "coming soon" (the build is not signed/notarized yet)
   // --------------------------------------------
 
   var RELEASES = 'https://github.com/' + REPO + '/releases';
