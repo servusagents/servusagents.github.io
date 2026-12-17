@@ -1,0 +1,36 @@
+name: Suggest an idea
+description: Something Servus Agents should do, or do differently
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for the idea. This page is public, so leave out anything private.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: What you are trying to do, and what would make it easier.
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you manage today?
+      description: A workaround you use, if there is one.
+  - type: input
+    id: version
+    attributes:
+      label: Servus Agents version
+      description: In the app's menu under About, for example 0.0.3.
+      placeholder: 0.0.3
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Computer
+      options:
+        - macOS (Apple silicon)
+        - Windows (x64)
+        - Linux (x64)
+        - Linux (arm64)
+        - Other

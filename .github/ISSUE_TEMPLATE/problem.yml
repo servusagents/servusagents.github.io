@@ -1,0 +1,45 @@
+name: Report a problem
+description: Something in Servus Agents does not work as it should
+title: "Problem: "
+labels: ["problem"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time. This page is public, so leave out keys, tokens and anything private.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you saw instead. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Servus Agents version
+      description: In the app's menu under About, for example 0.0.3.
+      placeholder: 0.0.3
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Computer
+      options:
+        - macOS (Apple silicon)
+        - Windows (x64)
+        - Linux (x64)
+        - Linux (arm64)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: claude
+    attributes:
+      label: Claude Code version
+      description: What `claude --version` prints, if you know it.
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else?
+      description: Which agents were involved (Claude Code, Devin, Codex, a plugin), and whether it happens every time.
