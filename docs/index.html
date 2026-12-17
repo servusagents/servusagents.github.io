@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servus Agents documentation</title>
+<meta name="description" content="How to install Servus Agents, read the office, answer and approve agents, change the settings, link a second computer, and add providers and plugins.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15181d" media="(prefers-color-scheme: dark)">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://servusagents.com/docs/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Servus Agents documentation">
+<meta property="og:description" content="Install it, read the office, link a second computer, add providers and plugins.">
+<meta property="og:url" content="https://servusagents.com/docs/">
+<meta property="og:image" content="https://servusagents.com/assets/screenshots/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../styles.css?v=3">
+<link rel="stylesheet" href="docs.css?v=1">
+<script src="docs.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="../" aria-label="Servus Agents, home page">
+      <img src="../favicon.svg" width="28" height="28" alt="">
+      <span>Servus Agents</span>
+    </a>
+    <nav aria-label="Site">
+      <a href="../#download">Download</a>
+      <a href="./" aria-current="page">Docs</a>
+      <a href="#feedback">Feedback</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap doc-layout">
+
+<nav class="toc" aria-label="On this page">
+  <h2>On this page</h2>
+  <ul>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#office">The office</a>
+      <ul>
+        <li><a href="#views">Views, rooms and avatars</a></li>
+        <li><a href="#states">States and labels</a></li>
+        <li><a href="#lists">The two lists</a></li>
+        <li><a href="#answer">Answer and approve</a></li>
+        <li><a href="#menubar">The menu-bar item</a></li>
+        <li><a href="#updates">Updates</a></li>
+      </ul>
+    </li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#machines">Other machines</a>
+      <ul>
+        <li><a href="#link">Link a second computer</a></li>
+        <li><a href="#link-other">Other ways: address, SSH</a></li>
+        <li><a href="#link-status">What the statuses mean</a></li>
+      </ul>
+    </li>
+    <li><a href="#integrations">Integrations and plugins</a>
+      <ul>
+        <li><a href="#bundled">Devin and Codex</a></li>
+        <li><a href="#add-provider">Add Provider…</a></li>
+        <li><a href="#add-plugin">Add Plugin…</a></li>
+        <li><a href="#write-plugin">Write your own plugin</a></li>
+      </ul>
+    </li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#feedback">Feedback</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="doc">
+
+<div class="doc-head">
+  <h1>Documentation</h1>
+  <p>For Servus Agents 0.0.3, the desktop app for macOS, Windows and Linux. The screenshots of the office are taken in the app's demo mode, which runs simulated agents.</p>
+</div>
+
+<!-- ================================================================== -->
+<section id="start" aria-labelledby="startTitle">
+  <h2 id="startTitle">Getting started</h2>
+  <p class="section-lead">Servus Agents shows the coding agents you run as avatars in one office, and lets you answer them from there. It does not replace Claude Code: it watches the sessions you already have and can start new ones.</p>
+
+  <h3 id="requirements">What you need</h3>
+  <ul>
+    <li><strong>Claude Code</strong>, installed and signed in. <code>claude --version</code> must work in your terminal and say 2.1.326 or newer. On Windows use the native install (<code>claude.exe</code>).</li>
+    <li>Nothing else. Node.js is not needed.</li>
+    <li>Optional: a Devin personal access token, to see your Devin sessions. Codex sessions need no key: they are read from the files Codex keeps on your computer.</li>
+  </ul>
+  <p>There is one download per system: macOS on Apple silicon (<code>.dmg</code>), Windows x64 (an installer), and Linux x64 or arm64 (<code>.AppImage</code>). They are on the <a href="../#download">download section</a> of the home page.</p>
+
+  <h3 id="install">Install</h3>
+  <dl>
+    <dt>macOS</dt>
+    <dd>Open the <code>.dmg</code> and drag Servus Agents to Applications. The app is signed and notarized, so it opens like any other app; macOS asks once to confirm that it came from the internet.</dd>
+    <dt>Windows</dt>
+    <dd>Run the installer. It is not signed yet, so SmartScreen shows “Windows protected your PC”: choose <em>More info</em>, then <em>Run anyway</em>. It installs for the current user, without admin rights, and is removed under <em>Installed apps</em>.</dd>
+    <dt>Linux</dt>
+    <dd>The AppImage is not signed either. Run <code>chmod +x Servus-Agents-*.AppImage</code> and start it. It needs FUSE (<code>libfuse2t64</code> on Ubuntu 24.04); without it, start it with <code>--appimage-extract-and-run</code>.</dd>
+  </dl>
+
+  <h3 id="first-run">First run</h3>
+  <ol class="steps">
+    <li>Open the app. It is a menu-bar item (a tray icon on Windows and Linux) and a window with the office in it.</li>
+    <li>Claude Code sessions that run on this computer, in a terminal or in VS Code, appear on their own within a few seconds. Each one gets an avatar at a desk.</li>
+    <li>An empty office shows a welcome card with <strong>New Agent</strong>, <strong>Open Settings</strong> and <strong>Dismiss</strong>.</li>
+  </ol>
+  <figure class="shot">
+  <a href="../assets/docs/welcome.webp"><img src="../assets/docs/welcome.webp" srcset="../assets/docs/welcome-800.webp 800w, ../assets/docs/welcome.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="An empty 2D office with a card in the middle: Welcome to Servus Agents, with the buttons Dismiss, Open Settings and New Agent."></a>
+  <figcaption>The first start: an empty office and the welcome card. Taken from a test copy of Servus Agents opened in a browser; the app's window shows the same page.</figcaption>
+</figure>
+
+  <h3 id="new-agent">Start an agent from the office</h3>
+  <ol class="steps">
+    <li>Press <strong>New Agent</strong> in the top bar (<kbd>⌘N</kbd>, or <kbd>Ctrl+N</kbd> on Windows and Linux).</li>
+    <li>Fill in <strong>Name</strong>, <strong>Working directory</strong> (the folder the session works in) and <strong>Prompt</strong>.</li>
+    <li>Optional: open <strong>Options</strong> to pick a <strong>Model</strong> and a <strong>Permission mode</strong> for this one agent. Left alone, the model is the one your Claude Code is set to and the permission mode is the one in <a href="#set-sessions">Settings</a>.</li>
+    <li>Press <strong>Launch</strong>.</li>
+  </ol>
+  <p>The agent is a Claude Code session with your own Claude Code login. Agents started this way come back the next time the app starts, unless they had ended or failed.</p>
+  <figure class="shot small">
+  <img src="../assets/docs/new-agent.webp" width="575" height="538" loading="lazy" alt="The New Agent dialog with the fields Name, Working directory and Prompt, the opened Options with Model and Permission mode, and the buttons Cancel and Launch.">
+  <figcaption>New Agent, with Options opened.</figcaption>
+</figure>
+
+  <h3 id="words">Four words used on this page</h3>
+  <dl>
+    <dt>Hub</dt>
+    <dd>The part of the app that keeps track of your agents. It runs in the background on your computer for as long as the app runs; the window and the menu-bar item show what it knows. You will see the word in a few places, for example <em>Hub on Port 4317</em> in the menu.</dd>
+    <dt>Provider</dt>
+    <dd>A source of agents. Claude Code is built in; Devin and Codex come with the app; you can add more.</dd>
+    <dt>Plugin</dt>
+    <dd>A folder that adds a provider. Devin and Codex are plugins that ship inside the app.</dd>
+    <dt>Linking and pairing</dt>
+    <dd><em>Linking</em> connects Servus Agents on two computers, so one office shows the agents of both. It is set up with a one-time code, which is the <em>pairing</em>.</dd>
+  </dl>
+</section>
+
+<!-- ================================================================== -->
+<section id="office" aria-labelledby="officeTitle">
+  <h2 id="officeTitle">The office</h2>
+  <p class="section-lead">Agents' desks are at the top and you sit at the bottom, facing them. An agent that works stays at its desk. One that needs you walks up to your monitor and waits in line on the rug.</p>
+  <figure class="shot">
+  <a href="../assets/docs/office-2d-light.webp" data-dark="../assets/docs/office-2d-dark.webp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/office-2d-dark-800.webp 800w, ../assets/docs/office-2d-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw">
+      <img src="../assets/docs/office-2d-light.webp" srcset="../assets/docs/office-2d-light-800.webp 800w, ../assets/docs/office-2d-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 2D office: desks in rows, working agents at their desks, and a line of agents with speech bubbles on the rug in front of the monitor at the bottom. The list on the left has the sections Waiting for you and Ready for review.">
+    </picture>
+  </a>
+  <figcaption>The 2D office. The image follows your light or dark setting. Demo mode, with simulated agents.</figcaption>
+</figure>
+
+  <h3 id="views">Views, rooms and avatars</h3>
+  <p><strong>2D or 3D.</strong> Switch with the <strong>2D</strong> and <strong>3D</strong> buttons in the top bar, or <strong>View › 2D Office</strong> and <strong>3D Office</strong> in the menu (<kbd>⌘1</kbd> and <kbd>⌘2</kbd>; <kbd>Ctrl+1</kbd> and <kbd>Ctrl+2</kbd> on Windows and Linux). Both views have the same layout and show the same things. In 3D the camera is fixed and fits the room to the window; click an agent or a desk to open it.</p>
+  <figure class="shot">
+  <a href="../assets/docs/office-3d-light.webp" data-dark="../assets/docs/office-3d-dark.webp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/office-3d-dark-800.webp 800w, ../assets/docs/office-3d-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw">
+      <img src="../assets/docs/office-3d-light.webp" srcset="../assets/docs/office-3d-light-800.webp 800w, ../assets/docs/office-3d-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 3D office: the same room seen from above at an angle, with desks at the back, your desk at the front and the waiting agents standing on the rug between them.">
+    </picture>
+  </a>
+  <figcaption>The 3D office, the same layout as 2D. Demo mode, with simulated agents.</figcaption>
+</figure>
+  <p><strong>Light or dark.</strong> <strong>Settings › Appearance › Theme</strong> has <strong>System</strong>, <strong>Light</strong> and <strong>Dark</strong>. System follows your computer. The <kbd>T</kbd> key switches between the three from anywhere in the office, except while you type in a field.</p>
+  <p><strong>Two rooms.</strong> <strong>Settings › Appearance › Office</strong> is <strong>Classic</strong> (the default) or <strong>Spaceship</strong>. It changes how the room looks in both views and nothing else: desks, labels and the waiting area stay where they are.</p>
+  <figure class="shot">
+  <a href="../assets/docs/spaceship-3d-light.webp" data-dark="../assets/docs/spaceship-3d-dark.webp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/spaceship-3d-dark-800.webp 800w, ../assets/docs/spaceship-3d-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw">
+      <img src="../assets/docs/spaceship-3d-light.webp" srcset="../assets/docs/spaceship-3d-light-800.webp 800w, ../assets/docs/spaceship-3d-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 3D office with Office set to Spaceship: deck plates, hull panels with portholes and light strips, consoles for desks.">
+    </picture>
+  </a>
+  <figcaption>Office set to Spaceship, in 3D. Demo mode, with simulated agents.</figcaption>
+</figure>
+  <figure class="shot">
+  <a href="../assets/docs/spaceship-2d-dark.webp"><img src="../assets/docs/spaceship-2d-dark.webp" srcset="../assets/docs/spaceship-2d-dark-800.webp 800w, ../assets/docs/spaceship-2d-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 2D office with Office set to Spaceship, dark theme: a dark deck with lit desk edges and a glowing frame around the waiting area."></a>
+  <figcaption>Spaceship in 2D, dark theme. Demo mode, with simulated agents.</figcaption>
+</figure>
+  <p><strong>Avatars.</strong> <strong>Settings › Appearance › Avatars</strong> sets the characters for the whole office: <strong>Default</strong>, <strong>Space crew</strong>, <strong>Heroes</strong>, <strong>Aliens</strong> or <strong>Fluffies</strong>.</p>
+  <ul>
+    <li>To give one agent its own look, open the agent and click its avatar at the top of the panel. Pick a theme and a character, or <strong>Upload Image…</strong> (PNG, JPEG, WebP or GIF, up to about 700 KB). <strong>Reset to Office Theme</strong> goes back.</li>
+    <li>To choose your own avatar, click yourself at the front desk.</li>
+    <li>Subagents follow their parent's avatar theme and stand beside its desk.</li>
+  </ul>
+  <div class="pair">
+    <figure class="shot">
+  <a href="../assets/docs/avatars-heroes-2d.webp"><img src="../assets/docs/avatars-heroes-2d.webp" srcset="../assets/docs/avatars-heroes-2d-800.webp 800w, ../assets/docs/avatars-heroes-2d.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 2D office with the Heroes avatar theme: the agents are drawn as caped and masked figures."></a>
+  <figcaption>Avatars set to Heroes, 2D. Demo mode, with simulated agents.</figcaption>
+</figure>
+    <figure class="shot">
+  <a href="../assets/docs/avatars-fluffies-3d.webp"><img src="../assets/docs/avatars-fluffies-3d.webp" srcset="../assets/docs/avatars-fluffies-3d-800.webp 800w, ../assets/docs/avatars-fluffies-3d.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 3D office with the Fluffies avatar theme: the agents are round furry creatures."></a>
+  <figcaption>Avatars set to Fluffies, 3D. Demo mode, with simulated agents.</figcaption>
+</figure>
+  </div>
+  <p><strong>December.</strong> For the whole of December the office is decorated, by your computer's own calendar. <strong>Settings › Appearance › Seasonal decorations</strong> switches that off.</p>
+  <figure class="shot">
+  <a href="../assets/docs/december-3d-dark.webp"><img src="../assets/docs/december-3d-dark.webp" srcset="../assets/docs/december-3d-dark-800.webp 800w, ../assets/docs/december-3d-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The 3D office in December, dark theme: a string of coloured lights along the walls, a wreath and a decorated tree with presents beside the waiting area."></a>
+  <figcaption>Seasonal decorations, shown for the whole of December. Demo mode, with simulated agents.</figcaption>
+</figure>
+
+  <h3 id="states">States and labels</h3>
+  <p>Every agent carries a label with its name, where it comes from and its state.</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">State</th><th scope="col">What it means</th><th scope="col">Where the agent is</th></tr></thead>
+      <tbody>
+        <tr><td><span class="st">Working</span></td><td>The agent is busy. A session that waits for something it started itself (a background command, a running subagent) also counts as working.</td><td data-label="Where it is">At its desk</td></tr>
+        <tr><td><span class="st input">Needs input</span></td><td>It asked you a question or is waiting for your next instruction.</td><td data-label="Where it is">In line at your monitor, with the question in a bubble</td></tr>
+        <tr><td><span class="st approval">Needs approval</span></td><td>It wants to run a command, edit a file or use a tool and needs your Yes.</td><td data-label="Where it is">In line at your monitor, with the request in a bubble</td></tr>
+        <tr><td><span class="st error">Error</span></td><td>The session failed.</td><td data-label="Where it is">In line at your monitor</td></tr>
+        <tr><td><span class="st done">Done</span></td><td>It finished its turn and did not end with a question.</td><td data-label="Where it is">At your monitor, behind the blocked agents</td></tr>
+        <tr><td><span class="st">Idle</span></td><td>Nothing is happening and nothing is wanted from you, for example after you dismissed it.</td><td data-label="Where it is">At its desk</td></tr>
+        <tr><td><span class="st">Offline</span></td><td>The agent runs on a <a href="#machines">linked machine</a> that cannot be reached right now. It is dimmed and shows its last known state for 10 minutes, then leaves until the link is back.</td><td data-label="Where it is">At its desk</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li>Needs input, needs approval and error are the <em>blocked</em> states: they are what “waiting for you” counts. A finished agent is not counted as waiting.</li>
+    <li>The line at your monitor has blocked agents first, then finished ones, each group longest wait first. The rug says <strong>Waiting for you</strong> while somebody is blocked and <strong>Ready for review</strong> when only finished agents stand on it.</li>
+    <li>The small icon before a name says where the session runs: a terminal, VS Code or the cloud. An agent on a linked machine has a small computer and that machine's name.</li>
+    <li>Servus Agents does not look at CI. A session that waits for a pipeline shows as waiting for you, unless the session itself watches the pipeline with a background command.</li>
+  </ul>
+
+  <h4>The top bar</h4>
+  <ul>
+    <li>The chip next to the title says how many agents are waiting for you.</li>
+    <li>Each provider that is set up has a chip with its number of agents and, on an orange badge, how many of them wait. A chip is also a filter: press one or more to see only their agents, unpress the last to see everyone again. Filtered-out agents still count as waiting.</li>
+    <li>The bell is <strong>Chime</strong> (off by default): a soft tone when an agent gets blocked on you, never for finished work.</li>
+    <li>The gear opens <a href="#settings">Settings</a>.</li>
+  </ul>
+
+  <h3 id="lists">The two lists</h3>
+  <p>The list on the left has two sections, each with the longest wait first:</p>
+  <ul>
+    <li><strong>Waiting for you</strong>: the blocked agents. Each row starts with what the agent wants: <strong>Approval</strong> (a lock, orange), <strong>Question</strong> (a question mark, purple) or <strong>Error</strong> (a warning triangle, red).</li>
+    <li><strong>Ready for review</strong>: the finished agents, with one line of what they last said.</li>
+  </ul>
+  <p>A row shows the agent's name, how long it has waited and a one-line summary. Click a row to open the agent. The check mark on a finished row takes it off the list. Show and hide the list with the button at the left end of the top bar, or <strong>View › Show Queue List</strong> / <strong>Hide Queue List</strong>.</p>
+
+  <h3 id="answer">Answer and approve</h3>
+  <p>Click an agent, in the office or in the list, to open its panel on the right. It has the agent's log, a reply box and, when the agent is blocked, the thing it is asking.</p>
+  <h4>To approve or deny a request</h4>
+  <ol class="steps">
+    <li>Open an agent that says <strong>Needs approval</strong>. The box shows the question, then the command, the file or the tool's fields. <strong>Details</strong> unfolds the full input.</li>
+    <li>Press <strong>Yes</strong> or <strong>No</strong>, or type into <strong>Tell Claude what to do instead</strong> and press <kbd>Enter</kbd>: that denies the request and gives the agent your text. While focus is in the box, <kbd>1</kbd> and <kbd>2</kbd> answer Yes and No.</li>
+  </ol>
+  <figure class="shot">
+  <a href="../assets/docs/panel-approval-light.webp" data-dark="../assets/docs/panel-approval-dark.webp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/panel-approval-dark-800.webp 800w, ../assets/docs/panel-approval-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw">
+      <img src="../assets/docs/panel-approval-light.webp" srcset="../assets/docs/panel-approval-light-800.webp 800w, ../assets/docs/panel-approval-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The panel of an agent that needs approval. Under the conversation log is a box titled Allow this bash command? with the command npm test, the options 1 Yes and 2 No, and a field Tell Claude what to do instead.">
+    </picture>
+  </a>
+  <figcaption>An agent that needs approval: the command, then <strong>Yes</strong>, <strong>No</strong> or what to do instead. Demo mode, with simulated agents.</figcaption>
+</figure>
+  <h4>To answer a question</h4>
+  <ol class="steps">
+    <li>Open an agent that says <strong>Needs input</strong>.</li>
+    <li>If it offers answers, click one, or type your own into the field under them and press <kbd>Enter</kbd>. A single question with one answer is sent on the click; with several questions, answer each and press <strong>Send Answers</strong>.</li>
+    <li>If it simply stopped with a question in its last message, write into the reply box and press <strong>Send</strong> (<kbd>Enter</kbd> sends, <kbd>Shift+Enter</kbd> adds a line).</li>
+  </ol>
+  <figure class="shot">
+  <a href="../assets/docs/panel-question-light.webp" data-dark="../assets/docs/panel-question-dark.webp">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/panel-question-dark-800.webp 800w, ../assets/docs/panel-question-dark.webp 1600w" sizes="(min-width: 900px) 780px, 94vw">
+      <img src="../assets/docs/panel-question-light.webp" srcset="../assets/docs/panel-question-light-800.webp 800w, ../assets/docs/panel-question-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The panel of an agent that needs input. Under its list of subagents and the log is a question, Which format should the migration guide use?, with the options Markdown, MDX and AsciiDoc and a field Or type your own answer.">
+    </picture>
+  </a>
+  <figcaption>An agent that needs input: its question with the offered answers. Demo mode, with simulated agents.</figcaption>
+</figure>
+  <h4>To deal with a finished agent</h4>
+  <p>Read its last message, then either reply to give it more work or press <strong>Dismiss</strong>, which sends it back to its desk. <kbd>Esc</kbd> closes the panel.</p>
+  <figure class="shot">
+  <a href="../assets/docs/panel-done-light.webp"><img src="../assets/docs/panel-done-light.webp" srcset="../assets/docs/panel-done-light-800.webp 800w, ../assets/docs/panel-done-light.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1000" loading="lazy" alt="The panel of a finished agent with its last message, the reply box and a Dismiss button."></a>
+  <figcaption>A finished agent: read the result, reply, or <strong>Dismiss</strong>. Demo mode, with simulated agents.</figcaption>
+</figure>
+
+  <h4>What you can do depends on where the session comes from</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">Agent</th><th scope="col">From the office you can</th></tr></thead>
+      <tbody>
+        <tr><td>Started with New Agent</td><td>Read the log, reply, answer questions, approve or deny, <strong>Stop</strong> it (press twice).</td></tr>
+        <tr><td>A Claude Code session you opened yourself (terminal, VS Code)</td><td>Read the log and reply. A permission prompt is shown but read-only until you install the permission hook (below). A question it asks with options is shown read-only: answer it in the session. <strong>Hide</strong> takes it out of the office; the session keeps running.</td></tr>
+        <tr><td>Devin</td><td>Read the log, reply, and open the session on Devin's site with the link in the panel.</td></tr>
+        <tr><td>Codex</td><td>Watch only. Answer in Codex's own window.</td></tr>
+        <tr><td>On a linked machine</td><td>The same as for that kind of session on this computer.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>On macOS, a session that runs in a window on this computer also has a <strong>Show session</strong> button in the panel, which brings that window to the front.</p>
+
+  <h4 id="hook">To approve prompts of sessions you opened yourself</h4>
+  <p>Claude Code can ask Servus Agents before it shows its own permission dialog. That needs one entry, a <em>permission hook</em>, in Claude Code's settings file.</p>
+  <ol class="steps">
+    <li>Click the menu-bar item. Under <strong>Hub on Port …</strong> choose <strong>Install the Permission Hook</strong>. The line then says <strong>Permission Hook Installed</strong>.</li>
+    <li>Start a new Claude Code session. Sessions that were already running may not pick the hook up.</li>
+  </ol>
+  <div class="note">
+    <p><strong>What this changes.</strong> The entry goes into <code>~/.claude/settings.json</code> (a backup is written next to it first), so it applies to every Claude Code session on this computer that starts afterwards, not only the ones you look at in the office. The session's own dialog stays open as well, and the first answer wins. If Servus Agents is not running, Claude Code carries on as if there were no hook.</p>
+  </div>
+
+  <h3 id="menubar">The menu-bar item</h3>
+  <p>The item shows the number of agents waiting for you, nothing when nobody waits, and <code>!</code> when the app has lost its hub. On Windows and Linux it is a tray icon and the number is in its tooltip. There is no screenshot of it here: it could not be captured for this page.</p>
+  <p>Its menu, from the top:</p>
+  <ul>
+    <li><strong>Waiting for You</strong> and <strong>Ready for Review</strong>, with the same agents as the lists in the office. A click opens the window with that agent selected.</li>
+    <li><strong>Open Servus Agents</strong>. The shortcut <kbd>⌥⇧⌘A</kbd> (<kbd>Ctrl+Alt+Shift+A</kbd> on Windows and Linux) shows the window, or hides it when it is in front.</li>
+    <li><strong>Hub on Port …</strong> and the state of the <a href="#hook">permission hook</a>.</li>
+    <li><strong>Check for Updates…</strong>, and above it <strong>Version X.Y.Z Is Available…</strong> while there is a newer version.</li>
+    <li><strong>Notify When an Agent Is Blocked</strong>: a system notification when an agent newly gets blocked on you. Never for finished work, and none while the window is in front. A click on it opens that agent.</li>
+    <li><strong>Start at Login</strong> (macOS and Windows).</li>
+    <li><strong>Quit Servus Agents</strong>.</li>
+  </ul>
+  <p>Closing the window only hides it: the app stays in the menu bar and keeps watching. Quitting stops it, and with it the agents you started from the office; they come back, resumed, at the next start.</p>
+
+  <h3 id="updates">Updates</h3>
+  <p>The app tells you when a newer version is out. It does not install it.</p>
+  <ul>
+    <li>You see it in three places: a chip <strong>Version X.Y.Z available</strong> in the top bar, <strong>Version X.Y.Z Is Available…</strong> in the menus, and one notification per version. Each opens the download for your system in your browser.</li>
+    <li>To update, quit the app and install the new version over the old one, the same way as the first time. Your settings, linked machines and sessions are kept.</li>
+    <li><strong>Check for Updates…</strong> (in the menu-bar item's menu; also in the app menu on macOS and in <strong>File</strong> on Windows and Linux) asks right away and tells you which version you have.</li>
+    <li>The check is one anonymous request to GitHub for the latest release, shortly after the app starts and then about every 8 hours. It carries the app's version and nothing that identifies you or your computer. <strong>Settings › Advanced › Check for updates automatically</strong> turns it off; <strong>Check for Updates…</strong> still works.</li>
+  </ul>
+</section>
+
+<!-- ================================================================== -->
+<section id="settings" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle">Settings</h2>
+  <p class="section-lead">Open Settings with the gear in the top bar, or <strong>Settings…</strong> in the app menu (<kbd>⌘,</kbd>) on macOS and in <strong>File</strong> (<kbd>Ctrl+,</kbd>) on Windows and Linux. The groups below are in the order the dialog shows them.</p>
+  <div class="note">
+    <p><strong>What needs Save.</strong> Appearance and everything under Machines apply the moment you change them. The other groups (Providers, Office, Sessions, Advanced) are a form: change what you want, then press <strong>Save</strong>. A value you saved has a <strong>Reset</strong> link (<strong>Clear</strong> for a key) that takes it back to the default.</p>
+  </div>
+
+  <h3 id="set-appearance">Appearance</h3>
+  <figure class="shot narrow">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" type="image/webp" srcset="../assets/docs/settings-appearance-dark.webp">
+    <img src="../assets/docs/settings-appearance-light.webp" width="775" height="1095" loading="lazy" alt="The Settings dialog. The Appearance group has Theme with System, Light and Dark, the Avatars list set to Default, the Office list set to Classic, and a ticked Seasonal decorations box. Below it the Providers group begins.">
+  </picture>
+  <figcaption>Settings: Appearance, then the start of Providers. Taken from a test copy of Servus Agents opened in a browser; the app's window shows the same dialog.</figcaption>
+</figure>
+  <dl>
+    <dt>Theme</dt>
+    <dd><strong>System</strong>, <strong>Light</strong> or <strong>Dark</strong>. System follows your computer's setting. Also on the <kbd>T</kbd> key.</dd>
+    <dt>Avatars</dt>
+    <dd>The characters agents are drawn as, for the whole office: Default, Space crew, Heroes, Aliens, Fluffies. Single agents can differ (<a href="#views">Views, rooms and avatars</a>).</dd>
+    <dt>Office</dt>
+    <dd>The room: <strong>Classic</strong> or <strong>Spaceship</strong>. Independent of light or dark and of the avatars, so every combination works.</dd>
+    <dt>Seasonal decorations</dt>
+    <dd>On by default. A tree, lights and a wreath for the whole of December; gone again on 1 January. Switch it off if you would rather not have them.</dd>
+  </dl>
+
+  <h3 id="set-providers">Providers</h3>
+  <p>One section per provider, with the fields that provider needs. See <a href="#integrations">Integrations and plugins</a> for what to type.</p>
+  <figure class="shot narrow">
+  <img src="../assets/docs/settings-providers.webp" width="775" height="1095" loading="lazy" alt="The Providers group of Settings. Codex says Working, with a Use Codex switch and a Codex folder field. Devin says Not set up, with the fields Devin API key, Devin address and Devin user id. Below is the box Your plugins folder with its path and the buttons Copy, Add Provider and Add Plugin.">
+  <figcaption>Settings: Providers, and under them your plugins folder.</figcaption>
+</figure>
+  <dl>
+    <dt>Use Codex, Use Devin, Use …</dt>
+    <dd>Every provider has this switch, on by default. Switched off and saved, the provider is not asked for sessions, and its avatars and its chip leave the office. Its key and other values are kept for when you switch it on again. No restart either way.</dd>
+    <dt>The status next to the name</dt>
+    <dd><strong>Not set up</strong> (a required field, usually the key, is empty), <strong>Checking…</strong>, <strong>Working since 14:02</strong>, or <strong>Not working since 14:02</strong> with one line of why, for example <em>The key was refused (401)</em> or <em>Could not reach the address</em>.</dd>
+    <dt>Keys</dt>
+    <dd>A key is write-only. After saving, the dialog says <strong>Set</strong> and never shows the key again. To replace it, type a new one; to remove it, press <strong>Clear</strong> and save. Changing a provider's address while its key is set needs the key typed again in the same save, so a stored key is never sent to a new address.</dd>
+    <dt>Your plugins folder</dt>
+    <dd>Under the providers: the folder for plugins of your own, with <strong>Copy</strong>, <strong>Add Provider…</strong> and <strong>Add Plugin…</strong>. See <a href="#integrations">Integrations and plugins</a>.</dd>
+  </dl>
+
+  <h3 id="set-machines">Machines</h3>
+  <p>Linking to Servus Agents on another computer. <strong>This machine</strong> has <strong>Machine name</strong> (how other machines see this one; empty means the computer's own name) and <strong>Allow other machines to link</strong>. <strong>Other machines</strong> lists the ones this office shows agents of, with <strong>Add Machine</strong>. The steps are under <a href="#machines">Other machines</a>.</p>
+
+  <h3 id="set-office">Office</h3>
+  <figure class="shot narrow">
+  <img src="../assets/docs/settings-office-sessions.webp" width="775" height="1095" loading="lazy" alt="The Office group with Finished agents come to your desk, the Sessions group with Permission mode, Relay model and Start clean, and the start of the Advanced group.">
+  <figcaption>Settings: Office and Sessions.</figcaption>
+</figure>
+  <dl>
+    <dt>Finished agents come to your desk</dt>
+    <dd>On by default: an agent that finished walks up to your monitor and waits behind the blocked ones. Switch it off if you only want blocked agents at your monitor; finished ones then stay at their desks. They are listed under <strong>Ready for review</strong> either way.</dd>
+  </dl>
+
+  <h3 id="set-sessions">Sessions</h3>
+  <dl>
+    <dt>Permission mode</dt>
+    <dd>How much agents started with New Agent ask before acting, from now on; running ones keep theirs. The values are Claude Code's own permission modes: <code>auto</code> (the default), <code>default</code>, <code>acceptEdits</code>, <code>plan</code> and <code>dontAsk</code>. New Agent lists the same five as Auto, Ask every time, Accept edits, Plan first and Don’t ask. Under <strong>Options</strong> it can set another mode for a single agent. Claude Code's mode that skips all permission checks is not offered.</dd>
+    <dt>Relay model</dt>
+    <dd>A reply you send to a session you opened yourself is passed on by a small helper session. This is the model that helper runs on (<code>haiku</code> by default). There is rarely a reason to change it.</dd>
+    <dt>Start clean</dt>
+    <dd>Read when the app starts: do not bring back the agents that were started from the office, and forget hidden ones. It is marked <em>Needs restart</em>.</dd>
+  </dl>
+
+  <h3 id="set-advanced">Advanced</h3>
+  <figure class="shot narrow">
+  <img src="../assets/docs/settings-advanced.webp" width="775" height="1095" loading="lazy" alt="The Advanced group: Check for updates automatically, Provider poll interval, Keep finished remote sessions, Background job limit and First-seen waiting window, followed by the read-only group Set at startup.">
+  <figcaption>Settings: Advanced.</figcaption>
+</figure>
+  <dl>
+    <dt>Check for updates automatically</dt>
+    <dd>On by default. See <a href="#updates">Updates</a>.</dd>
+    <dt>Provider poll interval</dt>
+    <dd>How often Devin, Codex and other providers are asked for their sessions: 15 seconds by default.</dd>
+    <dt>Keep finished remote sessions</dt>
+    <dd>How long a provider's session that had already finished when the app first saw it stays in the office: 5 minutes by default.</dd>
+    <dt>Background job limit</dt>
+    <dd>A background command keeps an idle Claude Code session “working” for at most this long: 15 minutes by default. Raise it if agents walk up to you while their long-running command is still going.</dd>
+    <dt>First-seen waiting window</dt>
+    <dd>A session that the app first sees already idle counts as waiting for you only if its turn ended within this time: 30 minutes by default.</dd>
+  </dl>
+
+  <h3 id="set-rest">Set at startup, and Browsers</h3>
+  <p><strong>Set at startup</strong> is read-only: the port the hub listens on, the Claude Code program it runs, the folder it keeps its files in. These cannot be changed from the dialog.</p>
+  <p><strong>Browsers</strong> has <strong>Pair Another Browser…</strong>. The office is a page that the app serves on this computer, so a web browser can show it too, at <code>http://localhost:4317</code> with the default port. The button shows a one-time code and a link; open the link in the other browser, or type the code into the form that page shows. Whoever uses the code gets the same access to the office as you have.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="machines" aria-labelledby="machinesTitle">
+  <h2 id="machinesTitle">Other machines</h2>
+  <p class="section-lead">Coding sessions are heavy. If you have a second computer, run them there and still see and answer them from this office. Both computers run Servus Agents and are linked directly: no account and no server in between.</p>
+  <p>In the steps below, <em>the other computer</em> is the one whose agents you want to see (say a laptop), and <em>this computer</em> is the one whose office you look at.</p>
+
+  <h3 id="link">Link a second computer</h3>
+  <p>Install Servus Agents on both computers and keep it open on both. Both should run the same version.</p>
+  <h4>On the other computer</h4>
+  <ol class="steps">
+    <li>Open <strong>Settings</strong> and go to <strong>Machines</strong>. Under <strong>This machine</strong>, switch on <strong>Allow other machines to link</strong>. The line below it then says <em>Listening on port 47317</em>.</li>
+    <li>Press <strong>Show Link Code</strong>. A code like <code>K7QF-3M2X-9RWT</code> appears. It works once and for 5 minutes. Leave it on screen: the computer can be found on your network only while the code shows.</li>
+  </ol>
+  <figure class="shot narrow">
+  <img src="../assets/docs/link-code.webp" width="775" height="1095" loading="lazy" alt="Settings, Machines, on the machine to be linked. Allow other machines to link is ticked and says Listening on port 47317. Below is a link code in large letters, with the buttons Hide and New Code.">
+  <figcaption>On the other computer: the switch is on and the link code is showing. Taken from a test copy of Servus Agents opened in a browser; the app's window shows the same dialog.</figcaption>
+</figure>
+  <h4>On this computer</h4>
+  <ol class="steps" start="3">
+    <li>Open <strong>Settings</strong>, go to <strong>Machines</strong> and press <strong>Add Machine</strong>. Under <strong>On your network</strong> the other computer appears by its name and address within a few seconds. Click it.</li>
+    <li>Type the code into <strong>Link code of …</strong> and press <strong>Link</strong>.</li>
+  </ol>
+  <figure class="shot narrow">
+  <img src="../assets/docs/link-add-code.webp" width="775" height="1095" loading="lazy" alt="The Add Machine form. Under On your network the machine named macbook is selected, and its link code is typed into the field Link code of macbook. Below are Other ways, Cancel and Link.">
+  <figcaption>On this computer: the other machine found under <strong>On your network</strong>, picked, and its code typed.</figcaption>
+</figure>
+  <p>The row under <strong>Other machines</strong> now says <em>Linked · N agents</em>, and the other computer's Claude Code sessions appear in the office with a small computer and that machine's name.</p>
+  <figure class="shot narrow">
+  <img src="../assets/docs/link-linked.webp" width="775" height="1095" loading="lazy" alt="Under Other machines, a row for macbook with its address and the status Linked, 0 agents, and a Remove link.">
+  <figcaption>Linked. The row counts that machine's agents.</figcaption>
+</figure>
+
+  <h4>What you get</h4>
+  <ul>
+    <li>The other computer's Claude Code sessions and their subagents: the ones opened there in a terminal or VS Code, and the ones started from its office.</li>
+    <li>You can message them, answer their questions and permission prompts, dismiss them, and stop or hide them, as with agents on this computer. The answer is given by the other computer's app, so an office open there stays in step.</li>
+    <li><strong>New Agent</strong> gets a <strong>Run on</strong> choice. The working directory is then a folder on that machine.</li>
+    <li>Not included: that computer's Devin, Codex and other provider agents (each office has its own providers), and agents it shows from a third machine.</li>
+  </ul>
+
+  <h4>What the other computer shows</h4>
+  <p>The moment it is linked, every open office page there says <em>Linked: &lt;name&gt; from &lt;address&gt;</em>, with <strong>Revoke</strong> right in the notice. The linked machine is also listed under <strong>Machines linked to this one</strong>, with when and from where it was linked and last seen.</p>
+  <figure class="shot">
+  <a href="../assets/docs/link-notice.webp"><img src="../assets/docs/link-notice.webp" srcset="../assets/docs/link-notice-800.webp 800w, ../assets/docs/link-notice.webp 1600w" sizes="(min-width: 900px) 780px, 94vw" width="1600" height="1125" loading="lazy" alt="The machine that was linked to. A notice at the bottom says Linked: workstation from 172.17.0.2. It can now see and drive the Claude sessions on this machine, with the buttons Revoke and OK. In Settings the machine is listed under Machines linked to this one, with a Revoke link."></a>
+  <figcaption>On the other computer, the moment it is linked: a notice with <strong>Revoke</strong>, and the machine listed under <strong>Machines linked to this one</strong>.</figcaption>
+</figure>
+
+  <h4>To end a link</h4>
+  <ul>
+    <li>On the other computer: <strong>Revoke</strong> on the row under <strong>Machines linked to this one</strong> (it asks <em>Really Revoke?</em>; press again). Its agents leave this office at once, and the row here says <em>Not paired</em> until you pair again with a new code.</li>
+    <li>On this computer: <strong>Remove</strong> on the machine's row (press twice).</li>
+    <li>Agents that were started on the other computer keep running there until you stop them there.</li>
+    <li>Switching <strong>Allow other machines to link</strong> off cuts every linked machine off; the pairing is kept for when you switch it on again.</li>
+  </ul>
+
+  <div class="note">
+    <p><strong>Give a link code only to a computer of your own.</strong> A linked machine can see that computer's Claude Code sessions, message them, answer their prompts and start new ones there. That is running code on it.</p>
+    <ul>
+      <li>The link is encrypted and goes straight from one computer to the other. Someone on the same network cannot link without the code.</li>
+      <li>It works on a local network and across a VPN, not across the internet. Do not forward the link port on your router.</li>
+      <li>The way the code is exchanged is built from standard parts but has not had an outside security review. On a network you do not trust, link over a VPN or over SSH.</li>
+    </ul>
+  </div>
+
+  <h4>Prompts from macOS</h4>
+  <p>The first time, macOS asks whether Servus Agents may find devices on your <strong>local network</strong>. Allow it on both computers, or the other one will not appear in the list. If the macOS firewall is on, the computer being linked to also asks to allow <strong>incoming connections</strong>: allow that too, or nothing can link.</p>
+
+  <h3 id="link-other">Other ways: an address, or SSH</h3>
+  <p>If the other computer does not show up under <strong>On your network</strong>, open <strong>Other ways</strong> in the Add Machine form. <strong>How to reach it</strong> has two choices.</p>
+  <h4>At an Address: the Same Network or a VPN</h4>
+  <p>Use this when finding does not work (guest Wi-Fi, some office networks and VPNs do not pass the announcement) or when the two computers are connected by a VPN such as Tailscale or WireGuard. The other computer still shows a link code as in steps 1 and 2.</p>
+  <ol class="steps">
+    <li><strong>Address</strong>: the other computer's IP address or host name. Across a VPN, the address it has there.</li>
+    <li><strong>Port</strong>: the one shown there next to the switch. Leave it empty for 47317.</li>
+    <li><strong>Name</strong>: optional; shown next to its agents.</li>
+    <li><strong>Link code</strong>, then <strong>Link</strong>.</li>
+  </ol>
+  <figure class="shot narrow">
+  <img src="../assets/docs/link-other-address.webp" width="775" height="1095" loading="lazy" alt="The Add Machine form with Other ways opened and At an Address chosen: the fields Address, Port, Name and Link code, and the button Link.">
+  <figcaption>Other ways: at an address.</figcaption>
+</figure>
+  <h4>Over SSH: the Hub Opens the Tunnel Itself</h4>
+  <p>Use this when you already log in to the other computer with SSH. Nothing has to be switched on there, and no link code is used. This computer needs <code>/usr/bin/ssh</code>, so it is for macOS and Linux.</p>
+  <ol class="steps">
+    <li>Make sure <code>ssh &lt;the other computer&gt;</code> logs in from a terminal without asking anything: a key in your SSH agent, the host already known. The app cannot answer a password or host-key prompt.</li>
+    <li>On the other computer, open Servus Agents, go to <strong>Settings › Browsers</strong> and press <strong>Pair Another Browser…</strong>. Note the code. It works once, for 5 minutes.</li>
+    <li>On this computer: <strong>Add Machine</strong>, <strong>Other ways</strong>, choose <strong>Over SSH</strong>. Fill in <strong>Name</strong>, <strong>SSH destination</strong> (what you type after <code>ssh</code>, for example <code>my-macbook.local</code> or <code>user@host</code>), <strong>Hub port there</strong> (empty for 4317) and <strong>Pairing code</strong>.</li>
+    <li>Press <strong>Pair and Add</strong>.</li>
+  </ol>
+  <figure class="shot narrow">
+  <img src="../assets/docs/link-other-ssh.webp" width="775" height="1095" loading="lazy" alt="The Add Machine form with Other ways opened and Over SSH chosen: the fields Name, SSH destination, Hub port there and Pairing code, and the button Pair and Add.">
+  <figcaption>Other ways: over SSH.</figcaption>
+</figure>
+  <p>A machine linked over SSH holds a full pairing with the other computer's office: everything its page can do, not only the agent actions of a direct link.</p>
+
+  <h3 id="link-status">What the statuses mean</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">The row says</th><th scope="col">What it means, and what to do</th></tr></thead>
+      <tbody>
+        <tr><td>Linked · N agents</td><td>Connected. N is how many of that machine's agents this office shows.</td></tr>
+        <tr><td>Connecting…</td><td>The link is being set up or restored. Wait a moment.</td></tr>
+        <tr><td>Unreachable since …</td><td>This computer cannot get through to the other one: it is asleep or off, Servus Agents is not running there, or the network between them is down. The line under the row says what was reported. Its agents stay for 10 minutes, dimmed and marked <strong>Offline</strong>, then leave; they return when the link is back. For an SSH link, <em>Host key verification failed</em> or <em>Permission denied</em> means <code>ssh</code> itself no longer logs in without a prompt: run it once in a terminal and fix that.</td></tr>
+        <tr><td>Not paired</td><td>The other computer no longer accepts this one: the link was revoked there. Press <strong>Pair Again</strong> and type a new code from that computer.</td></tr>
+        <tr><td>Identity changed</td><td>Something answers at that address, but it is not the computer you paired with. Servus Agents remembers each machine's identity from the pairing and refuses to talk to any other; it never accepts a change silently. If the computer only got a new address on your network, the link comes back by itself when it is found again. If Servus Agents was set up from scratch there, press <strong>Pair Again</strong>. If neither is the case, do not pair: another device has taken that address.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>A machine cannot be edited. To reach it at another address, remove it and add it again with a new code.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="integrations" aria-labelledby="integrationsTitle">
+  <h2 id="integrationsTitle">Integrations and plugins</h2>
+  <p class="section-lead">Claude Code sessions on your computer need no setup. Every other source of agents is a provider. Two come with the app, and there are two ways to add another: a form, or a plugin folder.</p>
+
+  <h3 id="bundled">Devin and Codex</h3>
+  <h4>To see your Devin sessions</h4>
+  <ol class="steps">
+    <li>Create a personal access token in Devin's settings.</li>
+    <li>In Servus Agents open <strong>Settings</strong> and find <strong>Devin</strong> under <strong>Providers</strong>.</li>
+    <li>Paste the token into <strong>Devin API key</strong> and press <strong>Save</strong>.</li>
+  </ol>
+  <p>The status next to <strong>Devin</strong> turns from <em>Not set up</em> to <em>Checking…</em> and then <em>Working since …</em>. Sessions from the last 24 hours appear, and Devin gets a chip in the top bar. You can read a session's log, reply, and open it on Devin's site.</p>
+  <ul>
+    <li><strong>Devin user id</strong>: only for a key that belongs to a service user, which sees every session of the organization. Type your own Devin user id (<code>user-…</code>) to see only your sessions. Empty, you see the sessions the key itself started.</li>
+    <li><strong>Devin address</strong>: leave it as it is unless your Devin has its own address.</li>
+    <li>The Devin integration is new and has had little testing against live sessions. If something looks wrong, please <a href="#feedback">report it</a>.</li>
+  </ul>
+  <h4>Codex</h4>
+  <p>Codex needs nothing: when Codex (the CLI or the VS Code extension) is used on this computer, its sessions appear. Servus Agents only reads the session files Codex writes into its folder (<code>.codex</code> in your home folder). It does not start Codex, call it or write anything.</p>
+  <ul>
+    <li>You can watch a Codex session and read its log, not answer it: answer in Codex's own window.</li>
+    <li>Sessions written to in the last 24 hours show, at most 60.</li>
+    <li>Codex does not record that it is waiting for an approval, so such a session keeps saying <strong>Working</strong>. After 2 quiet minutes its task line says it <em>may</em> be waiting for an approval in its own window. That is a guess.</li>
+    <li><strong>Codex folder</strong>: only if you moved Codex's folder. If you do not use Codex, switch <strong>Use Codex</strong> off to remove its chip.</li>
+  </ul>
+
+  <h3 id="add-provider">Add Provider…: a service with an API, without code</h3>
+  <p>If an agent service has an HTTPS API that answers in JSON, you can describe it in a form. Nothing is run from it: Servus Agents asks the address you typed, with your key, and reads the fields you name.</p>
+  <ol class="steps">
+    <li>Open <strong>Settings</strong>. Under the providers, in the box <strong>Your plugins folder</strong>, press <strong>Add Provider…</strong>.</li>
+    <li>Fill in <strong>Name</strong>, optionally an <strong>Icon</strong> (an SVG file, at most 100 KB), the <strong>Address</strong> of the API (it must start with <code>https://</code>) and <strong>How the key is sent</strong>: <em>Authorization: Bearer key</em>, or <em>In a header of its own</em> with the header's name.</li>
+    <li>Under <strong>Sessions</strong>, type the <strong>Sessions path</strong> (the request that lists sessions, for example <code>/v1/sessions</code>) and the names of the fields in its answer: <strong>Id field</strong>, <strong>Title field</strong>, <strong>Status field</strong>, <strong>Last-change field</strong>, <strong>Link field</strong>. A field inside another one is written with a dot: <code>data.status</code>.</li>
+    <li>Under <strong>What a status means</strong>, type which values of the status field mean <strong>Working</strong>, <strong>Waiting for you</strong>, <strong>Finished</strong> and <strong>Failed</strong>, with commas between them. Any other value shows the agent as idle.</li>
+    <li>Optional: open <strong>Messages and replies</strong> and give the paths that read a session's messages and send a reply, with <code>{id}</code> where the session's id goes. Without a messages path the agents show no conversation; without a reply path they cannot be answered from the office.</li>
+    <li>Press <strong>Add Provider</strong>. If something is wrong, the form says which field.</li>
+    <li>Quit Servus Agents and open it again. The new provider now has its section under <strong>Providers</strong>: type its key there and press <strong>Save</strong>.</li>
+  </ol>
+  <figure class="shot narrow">
+  <img src="../assets/docs/add-provider.webp" width="750" height="1075" loading="lazy" alt="The Add Provider form: Name, Icon, Address, How the key is sent, then Sessions with the path and the names of the fields to read, then What a status means with the values for Working, Waiting for you, Finished and Failed.">
+  <figcaption>Add Provider. The form goes on below with the optional messages and replies part.</figcaption>
+</figure>
+  <p>Limits: only the first page of the session list is read, and such agents can be watched and answered but not approved. A service with approvals needs a plugin with code.</p>
+
+  <h3 id="add-plugin">Add Plugin…: a plugin folder</h3>
+  <p>A plugin is a folder with a file named <code>plugin.mjs</code> in it. It is code, and Servus Agents runs it.</p>
+  <div class="note">
+    <p><strong>Only add a plugin you trust.</strong> The app says it like this: “A plugin is code that runs on this computer with your own rights: it can read your files and your keys. Add it only if you trust where it came from.” Treat a plugin like any program you would install.</p>
+  </div>
+  <ol class="steps">
+    <li>Open <strong>Settings</strong>. In the box <strong>Your plugins folder</strong>, press <strong>Add Plugin…</strong>.</li>
+    <li>Pick the plugin's folder: the one that holds <code>plugin.mjs</code>.</li>
+    <li>Read the confirmation. It names the folder and counts its files. Press <strong>Add Plugin</strong>.</li>
+    <li>The folder is copied into your plugins folder and listed under <strong>In your plugins folder</strong> as <em>Added, loads after restart</em>.</li>
+    <li>Quit Servus Agents and open it again. Plugins are loaded only when the app starts; there is no restart button.</li>
+    <li>Open Settings again. The row says <em>Loaded</em>, and the plugin's provider has its section under <strong>Providers</strong>: fill in what it asks for (usually a key) and press <strong>Save</strong>. If the row says <em>Not loaded</em>, the list <strong>Not loaded</strong> below gives the reason.</li>
+  </ol>
+  <div class="pair">
+    <figure class="shot narrow">
+  <img src="../assets/docs/add-plugin-confirm.webp" width="775" height="1095" loading="lazy" alt="The box Your plugins folder after a folder was picked. It asks Add the plugin acme?, says that a plugin is code that runs on this computer with your own rights, counts 1 file, 2 KB, and has the buttons Cancel and Add Plugin.">
+  <figcaption>Add Plugin: the confirmation after picking a folder.</figcaption>
+</figure>
+    <figure class="shot narrow">
+  <img src="../assets/docs/add-plugin-added.webp" width="775" height="1095" loading="lazy" alt="The box Your plugins folder after adding. A note says acme is installed and loads the next time Servus Agents starts. Under In your plugins folder the row acme says Added, loads after restart, with a Remove link.">
+  <figcaption>Added. It loads the next time the app starts.</figcaption>
+</figure>
+  </div>
+  <figure class="shot narrow">
+  <img src="../assets/docs/plugin-loaded-providers.webp" width="775" height="1095" loading="lazy" alt="The Providers group after a restart. Below Codex and Devin there is a third provider, Acme Cloud, with the status Not set up, a Use Acme Cloud switch and the fields Acme API key and Acme address.">
+  <figcaption>After the restart the plugin has its own section under Providers, waiting for its key. This is the example plugin from below.</figcaption>
+</figure>
+  <ul>
+    <li><strong>To remove a plugin</strong>, press <strong>Remove</strong> on its row, twice. That deletes the folder from your plugins folder. A plugin that is running stops the next time the app starts.</li>
+    <li><strong>Limits</strong>: at most 50 files and 1 MB in all, at most 4 folder levels. The folder's name is 1 to 40 letters, digits, <code>.</code>, <code>-</code> or <code>_</code>. Hidden files such as <code>.DS_Store</code> and <code>.git</code> are left out. Nothing is ever overwritten: remove the old one first.</li>
+    <li>Both buttons work only on the computer Servus Agents runs on. In a browser that reaches the office some other way they are disabled, with the reason beside them.</li>
+    <li>Nothing is ever downloaded, and a plugin is never run at the moment it is added.</li>
+  </ul>
+
+  <h4 id="plugins-folder">Where your plugins folder is</h4>
+  <p>Settings shows the exact path, with a <strong>Copy</strong> button. For the installed app it is:</p>
+  <div class="table-wrap">
+    <table>
+      <tbody>
+        <tr><td>macOS</td><td><code>~/Library/Application Support/Servus Agents/hub/plugins</code></td></tr>
+        <tr><td>Windows</td><td><code>%APPDATA%\Servus Agents\hub\plugins</code></td></tr>
+        <tr><td>Linux</td><td><code>~/.config/servus-agents/hub/plugins</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>You can also copy a plugin's folder there yourself, creating the <code>plugins</code> folder if it does not exist yet, and restart the app. A folder whose name starts with a dot is never read as a plugin.</p>
+
+  <h3 id="write-plugin">Write your own plugin</h3>
+  <p>This part is for people who write JavaScript. A plugin is one file, <code>plugin.mjs</code>, whose default export says what the provider is called, which settings it has and how to talk to it. This one was loaded into the app and run against a stand-in service before it was put on this page:</p>
+<pre><code>// acme/plugin.mjs
+export default {
+  id: 'acme',                 // 2 to 32 characters: a lowercase letter, then a-z, 0-9 or "-"
+  label: 'Acme Cloud',        // shown on the chip, in Settings and on the avatars
+  settings: [                 // become this provider's fields in Settings
+    { key: 'apiKey', type: 'secret', required: true, label: 'Acme API key', help: 'Without a key Acme is off.' },
+    { key: 'baseUrl', type: 'url', default: 'https://api.acme.example', label: 'Acme address' },
+  ],
+  create(config, { api, toMs }) {
+    // api(): a JSON request with "Authorization: Bearer &lt;key&gt;" and a 20 s timeout
+    const call = (method, path, body) =&gt; api(config.baseUrl, config.apiKey, method, path, body);
+    return {
+      id: (s) =&gt; s.id,
+      // called on every poll; `since` is a time in milliseconds
+      list: async (since) =&gt; (await call('GET', '/sessions')).items.filter((s) =&gt; toMs(s.updated_at) &gt;= since),
+      classify: (s) =&gt; ({
+        state: s.status === 'waiting' ? 'needs-input' : s.status === 'done' ? 'terminal-ok' : 'working',
+        name: s.title, task: s.status, cwd: null, url: s.web_url, origin: 'cloud', updatedAt: s.updated_at,
+      }),
+      messages: async (s) =&gt; (await call('GET', `/sessions/${s.id}/messages`)).items
+        .map((m) =&gt; ({ role: m.author === 'user' ? 'user' : 'agent', text: m.text, ts: toMs(m.created_at) })),
+      // optional: without reply() the agents can be watched but not answered
+      reply: (s, text) =&gt; call('POST', `/sessions/${s.id}/messages`, { text }),
+    };
+  },
+};</code></pre>
+  <p>The service in this example is made up: <code>GET /sessions</code> answers <code>{ "items": [{ "id", "title", "status", "web_url", "updated_at" }] }</code>, and a session's messages are <code>{ "items": [{ "author", "text", "created_at" }] }</code>. Replace the paths and field names with those of your service.</p>
+
+  <h4>The manifest</h4>
+  <ul>
+    <li><code>id</code>: 2 to 32 characters, a lowercase letter first, then lowercase letters, digits or <code>-</code>. If two plugins have the same id, the first one loaded keeps it.</li>
+    <li><code>label</code>: 1 to 30 characters.</li>
+    <li><code>icon</code>: optional, the name of an SVG file in the folder. Without it, a file named <code>icon.svg</code> is used if there is one; otherwise the avatars get a badge with the label's first letter.</li>
+    <li><code>settings</code>: at most 20 fields, each <code>{ key, type, label }</code> plus <code>help</code>, <code>default</code> and <code>required</code>. <code>type</code> is <code>secret</code>, <code>url</code>, <code>string</code>, <code>enum</code> (with <code>options</code>), <code>bool</code> or <code>int</code> (with <code>min</code>, <code>max</code>, <code>default</code>). A <code>secret</code> is write-only in Settings. A <code>url</code> must be <code>https://</code> (<code>http://</code> only for localhost). With <code>required: true</code> the plugin runs only while that field has a value. The key <code>enabled</code> is taken: every plugin gets the <strong>Use …</strong> switch.</li>
+    <li><code>create(config, helpers)</code>: called with the settings' values by <code>key</code>; returns the object described next. It is called again when the settings change.</li>
+  </ul>
+  <h4>What create() returns</h4>
+  <ul>
+    <li><code>id(session)</code>: the session's id.</li>
+    <li><code>list(since)</code>: the sessions, as an array. Called on every poll (every 15 seconds by default) with a time 24 hours back, so keep it cheap.</li>
+    <li><code>classify(session)</code>: <code>{ state, name, task, cwd, url, origin, updatedAt }</code>. <code>state</code> is <code>working</code>, <code>needs-input</code>, <code>needs-approval</code>, <code>error</code> or <code>idle</code>, or <code>terminal-ok</code> / <code>terminal-error</code> for a session that is over. <code>origin</code> is the icon before the name: <code>cloud</code>, <code>vscode</code>, <code>terminal</code> or nothing. <code>url</code> becomes the link that opens the session on the provider's site.</li>
+    <li><code>messages(session)</code>: the log, as an array of <code>{ role: 'user' | 'agent', text, ts }</code>. It is read again when <code>updatedAt</code> changes, and the newest 50 are kept.</li>
+    <li><code>reply(session, text)</code>: optional. Sends your reply.</li>
+    <li><code>pending(session)</code>: optional. For a session that needs approval, the open request and how to resolve it, so that Yes and No work from the office.</li>
+  </ul>
+  <p>The helpers passed to <code>create()</code> are <code>api</code> (a JSON request with a bearer key), <code>toMs</code> (a timestamp as milliseconds), and <code>lister</code> and <code>tailReader</code> for APIs that answer in pages with a cursor. A plugin does not have to call an API at all: the Codex plugin reads files on the computer.</p>
+  <h4>To try it</h4>
+  <ol class="steps">
+    <li>Put <code>plugin.mjs</code> into a folder named after the plugin, for example <code>acme</code>.</li>
+    <li>Add the folder with <a href="#add-plugin">Add Plugin…</a> and restart the app.</li>
+    <li>Type the key under <strong>Providers</strong> and save. The status next to the provider's name says whether the last poll worked.</li>
+    <li>After changing the file: <strong>Remove</strong> the plugin, add the folder again and restart. Or edit the copy in your plugins folder and restart.</li>
+  </ol>
+  <p>A plugin that cannot be loaded (a syntax error, a manifest that does not pass, an id that is taken) is skipped and listed under <strong>Not loaded</strong> in Settings with the kind of failure. It never stops the app.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="troubleshooting" aria-labelledby="troubleTitle">
+  <h2 id="troubleTitle">Troubleshooting</h2>
+
+  <h3 id="t-start">Installing and starting</h3>
+  <dl>
+    <dt>Windows says “Windows protected your PC”</dt>
+    <dd>The installer is not signed yet. Choose <em>More info</em>, then <em>Run anyway</em>.</dd>
+    <dt>The AppImage does not start on Linux</dt>
+    <dd>Make it executable (<code>chmod +x Servus-Agents-*.AppImage</code>). It needs FUSE (<code>libfuse2t64</code> on Ubuntu 24.04); without it, start it with <code>--appimage-extract-and-run</code>.</dd>
+    <dt>My Claude Code sessions do not appear</dt>
+    <dd>Open a terminal and run <code>claude --version</code>: it must work and say 2.1.326 or newer. Then run <code>claude agents --json --all</code>, which is what the app itself asks; if that fails, the office stays empty. On Windows, Claude Code must be the native install (<code>claude.exe</code>). After installing or updating Claude Code, quit Servus Agents and open it again.</dd>
+    <dt>The menu-bar item shows <code>!</code></dt>
+    <dd>The app has lost its hub. The first line of the menu says why. If it offers <strong>Start the Hub</strong>, choose that.</dd>
+    <dt>The menu says the port is taken</dt>
+    <dd>Another program uses the port. Choose <strong>Use Port N Instead</strong> in the menu; the app remembers it.</dd>
+  </dl>
+
+  <h3 id="t-office">In the office</h3>
+  <dl>
+    <dt>An agent says it waits for me, but it is waiting for CI</dt>
+    <dd>Expected. Servus Agents does not look at CI; it only knows about background commands and subagents the session itself started.</dd>
+    <dt>An agent walks up while its own background command is still running</dt>
+    <dd>Background commands stop counting after 15 minutes. Raise <strong>Settings › Advanced › Background job limit</strong>.</dd>
+    <dt>A permission prompt of my own session is read-only in the panel</dt>
+    <dd>Install the <a href="#hook">permission hook</a> from the menu-bar item's menu and start a new session. If the menu offers <strong>Update the Permission Hook</strong> or <strong>Point the Permission Hook Here</strong>, choose it: the hook is there but calls another hub.</dd>
+    <dt>No notification when an agent gets blocked</dt>
+    <dd><strong>Notify When an Agent Is Blocked</strong> must be ticked in the menu, and your system must allow notifications from Servus Agents. There is none while the window is in front, and at most one every few seconds.</dd>
+    <dt>A provider says “Not working: The key was refused (401)”</dt>
+    <dd>The key expired or was revoked. Type a new one under <strong>Settings › Providers</strong> and save.</dd>
+    <dt>A plugin says “Not loaded”</dt>
+    <dd>The reason is in the <strong>Not loaded</strong> list under your plugins folder in Settings. Fix the plugin, remove it, add it again and restart the app.</dd>
+    <dt>A browser shows “Pair This Browser”</dt>
+    <dd>Expected once per browser. In the app's window open <strong>Settings › Browsers</strong>, press <strong>Pair Another Browser…</strong> and open the link it shows, or type the code. <code>localhost:4317</code> and <code>127.0.0.1:4317</code> count as different sites: pair the one you use.</dd>
+  </dl>
+
+  <h3 id="t-link">Linking machines</h3>
+  <dl>
+    <dt>The other machine is not listed under “On your network”</dt>
+    <dd>It is listed only while its link code is on screen. On that machine: is <strong>Allow other machines to link</strong> on, does it say <em>Listening on port …</em>, and is the code showing? Are both on the same network, and not a guest network? On macOS, check <em>System Settings › Privacy &amp; Security › Local Network</em> on both. Otherwise type its address under <a href="#link-other">Other ways</a>.</dd>
+    <dt>“The code did not match, or something is between the two machines”</dt>
+    <dd>Most of the time a mistyped or expired code: press <strong>Show Link Code</strong> again and retype. If it keeps happening with the right code, something on the network intercepts the connection (some security software and proxies do): link on another network or over a VPN. Nothing was stored.</dd>
+    <dt>A machine says “Identity changed”, “Unreachable” or “Not paired”</dt>
+    <dd>See <a href="#link-status">What the statuses mean</a>.</dd>
+  </dl>
+
+  <p>Still stuck? <a href="https://github.com/servusagents/servusagents.github.io/issues/new?template=problem.yml">Report a problem</a>. What to include is under <a href="#feedback">Feedback</a>.</p>
+</section>
+
+<!-- ================================================================== -->
+<section id="feedback" aria-labelledby="feedbackTitle">
+  <h2 id="feedbackTitle">Feedback</h2>
+  <p class="section-lead">Problems and ideas go to the issue tracker on GitHub. Opening a form there needs a GitHub account.</p>
+  <ul>
+    <li><a href="https://github.com/servusagents/servusagents.github.io/issues/new?template=problem.yml">Report a problem</a>: something does not work, or not as this page says.</li>
+    <li><a href="https://github.com/servusagents/servusagents.github.io/issues/new?template=idea.yml">Suggest an idea</a>: something you miss or would change.</li>
+    <li><a href="https://github.com/servusagents/servusagents.github.io/issues">Existing issues</a>: look here first; yours may already be there.</li>
+  </ul>
+  <p>For a problem, please include:</p>
+  <ul>
+    <li>The app's version. On macOS it is in <strong>Servus Agents › About Servus Agents</strong>. On every system, <strong>Check for Updates…</strong> in the menu names the version you have.</li>
+    <li>Your system: macOS, Windows or Linux, and its version.</li>
+    <li>What you did, what you expected and what happened instead.</li>
+  </ul>
+  <div class="note">
+    <p><strong>The issue tracker is public.</strong> Do not post keys, tokens, link or pairing codes, or private details. Check screenshots and logs for them before you attach anything.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <p><img src="../favicon.svg" width="20" height="20" alt=""> Servus Agents</p>
+    <p class="foot-links"><a href="../">Home</a> <a href="../#download">Download</a> <a href="./">Docs</a> <a href="#feedback">Feedback</a></p>
+    <p class="fine">Claude Code, Devin and Codex are products of their respective owners.</p>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics: page views without cookies -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "83dac6d40d80446baa7f6698d67ce654"}'></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+/* The documentation page. Loaded after ../styles.css and built on its variables. */
+
+.doc-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: start; }
+
+/* table of contents: a sticky column on a wide screen, a plain block above the text on a narrow one */
+.toc { position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow-y: auto; padding: 32px 0 24px; font-size: .93rem; }
+.toc h2 { font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: .7em; }
+.toc a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--muted); text-decoration: none; }
+.toc a:hover { color: var(--text); background: var(--surface); }
+.toc a[aria-current="true"] { color: var(--text); background: var(--surface); box-shadow: inset 3px 0 0 var(--accent); }
+.toc ul ul a { padding-left: 24px; font-size: .88rem; }
+
+.doc { min-width: 0; max-width: 780px; padding-bottom: 40px; }
+.doc-head { padding: 40px 0 8px; }
+.doc-head h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.doc-head p { color: var(--muted); margin: .6em 0 0; max-width: 40em; }
+
+.doc section { padding: 44px 0 36px; scroll-margin-top: 60px; }
+.doc h2 { margin-bottom: .6em; }
+.doc h3 { font-size: 1.2rem; margin: 2em 0 .5em; scroll-margin-top: 76px; }
+.doc h4 { font-size: 1rem; line-height: 1.3; margin: 1.6em 0 .4em; scroll-margin-top: 76px; }
+.doc h2 + h3, .doc .section-lead + h3 { margin-top: 1.2em; }
+
+.doc ul, .doc ol { margin: 0 0 1em; padding-left: 1.3em; }
+.doc ul { list-style: disc; }
+.doc li { margin-bottom: .4em; }
+.doc li > ul, .doc li > ol { margin: .4em 0 0; }
+.doc ol.steps > li { margin-bottom: .7em; padding-left: .2em; }
+.doc ol.steps > li::marker { font-weight: 700; color: var(--accent); }
+.doc dl { margin: 0 0 1em; }
+.doc dt { font-weight: 600; margin-top: .9em; }
+.doc dd { margin: .15em 0 0; color: var(--muted); }
+
+kbd {
+  font: .85em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: var(--surface); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: .05em .4em; white-space: nowrap;
+}
+.doc pre {
+  margin: 0 0 1.2em; padding: 14px 16px; overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  font: .84rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2;
+}
+.doc pre code { background: none; border: 0; padding: 0; font: inherit; overflow-wrap: normal; white-space: pre; }
+
+.note { border-left: 3px solid var(--mark); background: var(--surface); border-radius: 0 var(--radius) var(--radius) 0; padding: 12px 16px; margin: 0 0 1.2em; }
+.note p:last-child, .note ul:last-child { margin-bottom: 0; }
+.note strong:first-child { color: var(--text); }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.2em; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.doc table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.doc th, .doc td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.doc tr:last-child td { border-bottom: 0; }
+.doc th { font-size: .82rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.doc td:first-child { font-weight: 600; }
+
+/* figures */
+.doc .shot { margin: 1.4em 0 1.8em; }
+.doc .shot.narrow { max-width: 560px; }
+.doc .shot.small { max-width: 420px; }
+.doc .shot figcaption { text-align: left; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 1.4em 0 1.8em; align-items: start; }
+.pair .shot { margin: 0; }
+
+/* state names, in the colours the office uses for them */
+.st { display: inline-block; white-space: nowrap; font-size: .85rem; font-weight: 600; padding: 1px 9px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); }
+.st.approval { border-color: #e08a00; }
+.st.input { border-color: #9b4fd0; }
+.st.error { border-color: #d43c3c; }
+.st.done { border-color: #2f9e5a; }
+
+.toplink { font-size: .9rem; }
+
+@media (max-width: 900px) {
+  .doc-layout { display: block; }
+  .toc { position: static; max-height: none; overflow: visible; padding: 20px 0 0; }
+  .toc > ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc > ul > li > a { border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; }
+  .toc ul ul { display: none; }
+  .toc a[aria-current="true"] { box-shadow: none; border-color: var(--accent); }
+  .doc-head { padding-top: 24px; }
+}
+@media (max-width: 640px) {
+  .doc section { padding: 32px 0 24px; }
+  .pair { grid-template-columns: 1fr; }
+  /* tables stack: one block per row, the first cell as its heading */
+  .doc table, .doc tbody, .doc tr, .doc td { display: block; }
+  .doc thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc tr { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .doc tr:last-child { border-bottom: 0; }
+  .doc td { padding: 2px 0; border: 0; overflow-wrap: anywhere; }
+  .doc td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+  .doc td[data-label] { color: var(--muted); font-size: .92rem; }
+  .doc pre { font-size: .78rem; padding: 12px; }
+}
